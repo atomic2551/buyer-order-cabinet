@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { DemoSwitcher } from './components/DemoSwitcher'
 import { Items } from './components/Items'
 import { Payer } from './components/Payer'
+import { Positions } from './components/Positions'
 import { Progress } from './components/Progress'
 import { Summary } from './components/Summary'
 import { order } from './order'
@@ -42,9 +43,13 @@ export function App() {
         </header>
         <main>
           <section className="status" data-action={state.actions.length > 0} aria-label="Статус заявки">
-            <div aria-live="polite">
-              <h1 ref={heading} tabIndex={-1}>{state.title}</h1>
-              <p className="lead">{state.text}</p>
+            <div className="hero">
+              <div aria-live="polite">
+                {state.actions.length > 0 && <p className="flag">Нужно ваше действие</p>}
+                <h1 ref={heading} tabIndex={-1}>{state.title}</h1>
+                <p className="lead">{state.text}</p>
+              </div>
+              <Positions items={items} stateId={stateId} />
             </div>
             {state.actions.length > 0 ? (
               <div className="actions">

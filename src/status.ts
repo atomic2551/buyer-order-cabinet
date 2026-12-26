@@ -5,7 +5,7 @@ export const STAGES = [
   { id: 'received', label: 'Получена' },
   { id: 'matching', label: 'Подбор товаров' },
   { id: 'approval', label: 'Согласование' },
-  { id: 'invoice', label: 'Счёт' },
+  { id: 'invoice', label: 'Счёт к оплате' },
   { id: 'shipping', label: 'Отгрузка' },
   { id: 'done', label: 'Выполнена' },
 ] as const
@@ -76,7 +76,7 @@ export const STATES: Record<StateId, State> = {
     payment: 'unpaid',
     title: 'Подобрали 9 позиций из 10',
     text: 'Ищем последнюю: тройник DN160/110 45°. По остальным уже есть товар, цена и срок отгрузки.',
-    next: 'Найдём тройник или предложим варианты. Счёт на 9 позиций можно скачать уже сейчас.',
+    next: 'Найдём тройник или спросим, как поступить. Платить пока не нужно: состав заказа ещё может измениться.',
     actions: [],
     priced: 'matched',
     unpriced: 'searching',

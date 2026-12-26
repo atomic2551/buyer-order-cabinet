@@ -1,5 +1,5 @@
 import { money, plural, range } from '../format'
-import { order, pricedTotal, shippingGroups, type OrderItem } from '../order'
+import { isPriced, order, pricedTotal, shippingGroups, type OrderItem } from '../order'
 import { PAYMENT, type State } from '../status'
 import { Badge } from './Badge'
 
@@ -28,7 +28,10 @@ export function Summary({ state, items }: { state: State; items: OrderItem[] }) 
             <a className={payment === 'due' ? 'button primary download' : 'button download'} href={`${import.meta.env.BASE_URL}${order.invoice.filename}`} download={`Счёт ${order.invoice.number}.pdf`}>
               Скачать счёт, PDF
             </a>
-            <p className="note">№ {order.invoice.number}, на 9 подобранных позиций</p>
+            <p className="note">
+              {payment === 'unpaid' ? 'Предварительный счёт' : 'Счёт'} № {order.invoice.number} на {plural(items.filter(isPriced).length, 'позицию', 'позиции', 'позиций')}.
+              {payment === 'unpaid' && ' Оплачивать его пока рано.'}
+            </p>
           </>
         )}
       </div>

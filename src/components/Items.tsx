@@ -32,7 +32,7 @@ export function Items({ items, stateId }: { items: OrderItem[]; stateId: StateId
 function Item({ item, status }: { item: OrderItem; status: ItemStatus }) {
   const quantity = `${item.quantity}\u00a0${item.unit}`
   return (
-    <li className="item" data-status={status}>
+    <li id={`item-${item.id}`} className="item" data-status={status}>
       <span className="index"><span className="sr">Позиция </span>{item.id}</span>
       <div className="names">
         <p className="asked"><span>В вашей заявке</span>{item.clientName}</p>
